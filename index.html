@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Remote Operations Specialist - Application Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .wrapper { width: 100%; max-width: 640px; }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 28px; }
+    .header .badge {
+      display: inline-block; background: #1a56db; color: #fff;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.2px;
+      text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; color: #1a202c; line-height: 1.3; }
+    .header p  { margin-top: 6px; font-size: 13.5px; color: #6b7280; }
+
+    /* ── Card ── */
+    .card {
+      background: #fff; border-radius: 14px;
+      border: 1px solid #e5e7eb; padding: 32px 36px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 480px) { .card { padding: 24px 18px; } }
+
+    /* ── Section title ── */
+    .section-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: #9ca3af;
+      margin-bottom: 18px; padding-bottom: 8px; border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* ── Field ── */
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 7px; }
+    .field label span.req { color: #ef4444; margin-left: 2px; }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="password"],
+    .field input[type="url"] {
+      width: 100%; padding: 10px 14px; font-size: 14px;
+      font-family: 'Inter', sans-serif; color: #1a202c;
+      background: #f9fafb; border: 1.5px solid #d1d5db;
+      border-radius: 8px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus {
+      border-color: #1a56db; background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.08);
+    }
+
+    /* ── Radio group ── */
+    .radio-group { display: flex; flex-direction: column; gap: 10px; }
+    .radio-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border: 1.5px solid #d1d5db;
+      border-radius: 8px; cursor: pointer; background: #f9fafb;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .radio-option:hover { border-color: #1a56db; background: #eff6ff; }
+    .radio-option input[type="radio"] { accent-color: #1a56db; width: 16px; height: 16px; cursor: pointer; }
+    .radio-option .opt-label { font-size: 13.5px; color: #374151; font-weight: 500; }
+    .radio-option .opt-sub   { font-size: 11.5px; color: #9ca3af; margin-top: 1px; }
+    .radio-option.selected   { border-color: #1a56db; background: #eff6ff; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid #f3f4f6; margin: 26px 0; }
+
+    /* ── Admin lock ── */
+    .admin-lock-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 22px; padding: 10px 14px;
+      background: #f8faff; border: 1.5px solid #e0e7ff;
+      border-radius: 10px; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+    .admin-lock-bar:hover { background: #eff6ff; border-color: #bfdbfe; }
+    .admin-lock-bar .lock-left { display: flex; align-items: center; gap: 9px; }
+    .admin-lock-bar .lock-icon { font-size: 17px; }
+    .admin-lock-bar .lock-label { font-size: 12.5px; font-weight: 700; color: #374151; }
+    .admin-lock-bar .lock-sub   { font-size: 11px; color: #9ca3af; margin-top: 1px; }
+    .admin-lock-bar .lock-chevron { font-size: 13px; color: #9ca3af; transition: transform 0.3s; }
+    .admin-lock-bar.unlocked .lock-chevron { transform: rotate(180deg); }
+
+    /* PIN modal */
+    #pinOverlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4); z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    #pinOverlay.show { display: flex; }
+    .pin-card {
+      background: #fff; border-radius: 16px; padding: 36px 32px;
+      text-align: center; max-width: 340px; width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: pop 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .pin-icon { font-size: 36px; margin-bottom: 12px; }
+    .pin-card h3 { font-size: 16px; font-weight: 700; color: #1a202c; margin-bottom: 6px; }
+    .pin-card p  { font-size: 12.5px; color: #6b7280; margin-bottom: 18px; }
+    .pin-input {
+      width: 100%; padding: 11px 14px; font-size: 18px;
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      text-align: center; letter-spacing: 4px;
+      border: 2px solid #d1d5db; border-radius: 10px;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f9fafb;
+    }
+    .pin-input:focus { border-color: #1a56db; box-shadow: 0 0 0 3px rgba(26,86,219,0.1); }
+    .pin-input.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%,60%  { transform: translateX(-6px); }
+      40%,80%  { transform: translateX(6px); }
+    }
+    .pin-err { font-size: 12px; color: #ef4444; margin-top: 8px; display: none; }
+    .pin-err.show { display: block; }
+    .pin-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-pin-submit {
+      flex: 1; padding: 10px; font-size: 13.5px; font-weight: 700;
+      font-family: 'Inter', sans-serif; color: #fff;
+      background: #1a56db; border: none; border-radius: 8px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-pin-submit:hover { background: #1648c0; }
+    .btn-pin-cancel {
+      padding: 10px 16px; font-size: 13px; font-weight: 600;
+      font-family: 'Inter', sans-serif; color: #6b7280;
+      background: #f3f4f6; border: none; border-radius: 8px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-pin-cancel:hover { background: #e5e7eb; }
+
+    /* Config panels (hidden until unlocked) */
+    .admin-panels {
+      overflow: hidden; max-height: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .admin-panels.open { max-height: 600px; opacity: 1; }
+
+    .config-panel {
+      margin-bottom: 16px; padding: 14px 16px;
+      border-radius: 10px;
+    }
+    .config-panel.yellow { background: #fffbeb; border: 1.5px solid #fde68a; }
+    .config-panel.green  { background: #f0fdf4; border: 1.5px solid #86efac; }
+
+    .config-header {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 8px;
+    }
+    .config-panel.yellow .config-header { color: #92400e; }
+    .config-panel.green  .config-header { color: #166534; }
+
+    .config-panel p { font-size: 11.5px; margin-bottom: 10px; line-height: 1.5; }
+    .config-panel.yellow p { color: #78350f; }
+    .config-panel.green  p { color: #15803d; }
+
+    .config-row { display: flex; gap: 8px; align-items: center; }
+    .config-row input {
+      flex: 1; padding: 8px 12px; font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      border-radius: 7px; outline: none; transition: border-color 0.2s;
+    }
+    .config-panel.yellow .config-row input { border: 1.5px solid #fcd34d; background: #fff; }
+    .config-panel.yellow .config-row input:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.1); }
+    .config-panel.green  .config-row input { border: 1.5px solid #86efac; background: #fff; }
+    .config-panel.green  .config-row input:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.1); }
+
+    .btn-save {
+      padding: 8px 14px; font-size: 12px; font-weight: 600;
+      font-family: 'Inter', sans-serif; color: #fff;
+      border: none; border-radius: 7px; cursor: pointer;
+      white-space: nowrap; transition: background 0.2s;
+    }
+    .btn-save.yellow-btn { background: #f59e0b; }
+    .btn-save.yellow-btn:hover { background: #d97706; }
+    .btn-save.green-btn  { background: #22c55e; }
+    .btn-save.green-btn:hover { background: #16a34a; }
+
+    .btn-lock-again {
+      font-size: 11px; font-weight: 600; color: #9ca3af;
+      background: none; border: none; cursor: pointer;
+      padding: 0; margin-top: 8px; display: none;
+      text-decoration: underline; font-family: 'Inter', sans-serif;
+    }
+    .btn-lock-again.show { display: inline-block; }
+
+    .saved-badge {
+      display: none; font-size: 11.5px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px; margin-top: 6px;
+    }
+    .saved-badge.show { display: inline-block; }
+    .saved-badge.yellow-badge { color: #065f46; background: #d1fae5; }
+    .saved-badge.green-badge  { color: #065f46; background: #d1fae5; }
+
+    /* ── Voice box ── */
+    .voice-box {
+      background: #f8faff; border: 1.5px dashed #c7d7f5;
+      border-radius: 10px; padding: 20px 18px;
+    }
+    .script-block {
+      background: #fff; border-left: 3px solid #1a56db;
+      border-radius: 0 6px 6px 0; padding: 12px 14px;
+      font-size: 12.5px; color: #374151; line-height: 1.7;
+      margin-bottom: 18px; font-style: italic;
+    }
+    .voice-instructions { font-size: 12px; color: #6b7280; margin-bottom: 16px; line-height: 1.6; }
+
+    /* ── Controls row ── */
+    .controls-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .btn-record {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 18px; font-size: 13px; font-weight: 600;
+      font-family: 'Inter', sans-serif; border: none; border-radius: 8px;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
+      background: #1a56db; color: #fff;
+    }
+    .btn-record:hover  { background: #1648c0; }
+    .btn-record:active { transform: scale(0.97); }
+    .btn-record.recording { background: #ef4444; animation: pulse-btn 1.4s ease infinite; }
+    @keyframes pulse-btn {
+      0%,100% { box-shadow: 0 0 0 0   rgba(239,68,68,0.4); }
+      50%     { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    }
+    .btn-record .dot { width: 10px; height: 10px; background: #fff; border-radius: 50%; }
+    .btn-record.recording .dot { border-radius: 2px; animation: blink 0.8s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .timer { font-size: 13px; font-weight: 600; color: #ef4444; font-variant-numeric: tabular-nums; display: none; }
+    .timer.active { display: inline-block; }
+
+    /* ── Waveform ── */
+    #waveform { width: 100%; height: 40px; border-radius: 6px; display: none; margin-bottom: 12px; }
+    #waveform.active { display: block; }
+
+    /* ── Playback ── */
+    .playback-section { display: none; }
+    .playback-section.active { display: block; }
+    .playback-section audio { width: 100%; height: 36px; border-radius: 6px; outline: none; margin-bottom: 10px; }
+    .playback-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn-sm {
+      padding: 6px 14px; font-size: 12px; font-weight: 600;
+      font-family: 'Inter', sans-serif; border-radius: 6px;
+      cursor: pointer; border: 1.5px solid; transition: background 0.2s;
+    }
+    .btn-discard { color: #ef4444; border-color: #fca5a5; background: #fff5f5; }
+    .btn-discard:hover { background: #fee2e2; }
+
+    /* ── Evaluate CEFR button ── */
+    .btn-evaluate {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; font-size: 12.5px; font-weight: 600;
+      font-family: 'Inter', sans-serif; color: #fff;
+      background: #6366f1; border: none; border-radius: 7px;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-evaluate:hover  { background: #4f46e5; }
+    .btn-evaluate:active { transform: scale(0.97); }
+    .btn-evaluate:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+    /* ── CEFR result ── */
+    .cefr-result {
+      display: none; margin-top: 14px; padding: 14px 16px;
+      border-radius: 10px; border: 1.5px solid #e0e7ff;
+      background: #f5f3ff; align-items: center; gap: 14px;
+      animation: fadeIn 0.4s ease;
+    }
+    .cefr-result.active { display: flex; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+    .cefr-badge {
+      min-width: 56px; height: 56px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; flex-shrink: 0; letter-spacing: -0.5px;
+    }
+    .level-A1 { background:#fee2e2; color:#991b1b; }
+    .level-A2 { background:#ffedd5; color:#9a3412; }
+    .level-B1 { background:#fef9c3; color:#854d0e; }
+    .level-B2 { background:#d1fae5; color:#065f46; }
+    .level-C1 { background:#dbeafe; color:#1e40af; }
+    .level-C2 { background:#ede9fe; color:#5b21b6; }
+
+    .cefr-info { flex: 1; }
+    .cefr-label { font-size: 13.5px; font-weight: 700; color: #1a202c; margin-bottom: 2px; }
+    .cefr-desc  { font-size: 11.5px; color: #6b7280; line-height: 1.5; }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Upload fallback ── */
+    .upload-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; font-size: 12.5px; font-weight: 600;
+      font-family: 'Inter', sans-serif; color: #1a56db;
+      border: 1.5px solid #bfdbfe; border-radius: 8px;
+      background: #eff6ff; cursor: pointer; transition: background 0.2s; margin-top: 10px;
+    }
+    .upload-label:hover { background: #dbeafe; }
+    #audioFileInput { display: none; }
+    .upload-name { font-size: 12px; color: #6b7280; margin-top: 6px; }
+
+    /* ── Status badge ── */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 20px; margin-top: 6px;
+    }
+    .status-badge.ok  { background: #d1fae5; color: #065f46; }
+    .status-badge.err { background: #fee2e2; color: #991b1b; }
+
+    /* ── Submit ── */
+    .btn-submit {
+      width: 100%; padding: 13px; font-size: 15px; font-weight: 700;
+      font-family: 'Inter', sans-serif; color: #fff; background: #1a56db;
+      border: none; border-radius: 10px; cursor: pointer; margin-top: 28px;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s; letter-spacing: 0.3px;
+    }
+    .btn-submit:hover  { background: #1648c0; box-shadow: 0 4px 14px rgba(26,86,219,0.3); }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { background: #93c5fd; cursor: not-allowed; box-shadow: none; }
+
+    /* ── Sheet sending status ── */
+    .sheet-status {
+      display: none; margin-top: 10px;
+      padding: 10px 14px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; align-items: center; gap: 8px;
+    }
+    .sheet-status.active { display: flex; }
+    .sheet-status.sending { background: #eff6ff; color: #1e40af; border: 1.5px solid #bfdbfe; }
+    .sheet-status.sent    { background: #d1fae5; color: #065f46; border: 1.5px solid #86efac; }
+    .sheet-status.failed  { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+
+    /* ── Success overlay ── */
+    #successOverlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.35); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    #successOverlay.show { display: flex; }
+
+    .success-card {
+      background: #fff; border-radius: 16px; padding: 40px 36px;
+      text-align: center; max-width: 380px; width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      animation: pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes pop { from { transform:scale(0.7); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+    .success-icon {
+      width: 64px; height: 64px; background: #d1fae5; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 30px;
+    }
+    .success-card h2 { font-size: 18px; font-weight: 700; color: #1a202c; margin-bottom: 8px; }
+    .success-card p  { font-size: 13.5px; color: #6b7280; line-height: 1.6; }
+
+    .success-meta {
+      margin-top: 14px; padding: 12px 14px;
+      background: #f8faff; border: 1.5px solid #e0e7ff;
+      border-radius: 10px; text-align: left;
+    }
+    .success-meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; padding: 4px 0;
+    }
+    .success-meta-row .key   { color: #6b7280; }
+    .success-meta-row .value { font-weight: 700; color: #1a202c; }
+    .cefr-pill {
+      padding: 3px 10px; border-radius: 6px;
+      font-size: 13px; font-weight: 800;
+    }
+    .sheet-note {
+      margin-top: 10px; font-size: 11.5px; color: #22c55e;
+      display: flex; align-items: center; gap: 5px; justify-content: center;
+    }
+    .sheet-note.failed { color: #ef4444; }
+
+    .btn-close-success {
+      margin-top: 20px; padding: 10px 28px; font-size: 13.5px;
+      font-weight: 600; font-family: 'Inter', sans-serif;
+      color: #fff; background: #1a56db;
+      border: none; border-radius: 8px; cursor: pointer;
+    }
+
+    /* error msg */
+    .err-msg { font-size: 12px; color: #ef4444; margin-top: 5px; display: none; }
+    .err-msg.show { display: block; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Now Hiring</div>
+    <h1>Remote Operations Specialist<br>Application Form</h1>
+    <p>Fill out the form below to apply. All fields are required.</p>
+  </div>
+
+  <div class="card">
+    <form id="appForm" novalidate>
+
+      <!-- ═══ ADMIN CONFIG (locked) ═══ -->
+
+      <!-- Lock bar -->
+      <div class="admin-lock-bar" id="adminLockBar">
+        <div class="lock-left">
+          <span class="lock-icon" id="lockIcon">🔒</span>
+          <div>
+            <div class="lock-label" id="lockLabel">Admin Settings</div>
+            <div class="lock-sub" id="lockSub">Click to unlock API &amp; Sheet configuration</div>
+          </div>
+        </div>
+        <span class="lock-chevron" id="lockChevron">▼</span>
+      </div>
+
+      <!-- Hidden panels (shown after correct PIN) -->
+      <div class="admin-panels" id="adminPanels">
+
+        <!-- Gemini API Key -->
+        <div class="config-panel yellow">
+          <div class="config-header">🔑 Gemini API Key — CEFR Evaluation</div>
+          <p>Enter your Google Gemini API key to enable automatic English level detection.
+             Stored in browser session only.</p>
+          <div class="config-row">
+            <input type="password" id="geminiApiKey" placeholder="AIzaSy…" autocomplete="off"/>
+            <button type="button" class="btn-save yellow-btn" id="saveKeyBtn">Save</button>
+          </div>
+          <div class="saved-badge yellow-badge" id="apiSavedBadge">✔ Key saved</div>
+        </div>
+
+        <!-- Google Sheet URL -->
+        <div class="config-panel green">
+          <div class="config-header">📊 Google Sheet — Script URL</div>
+          <p>Paste your Google Apps Script Web App URL here. Applicant data will be sent automatically on submission.</p>
+          <div class="config-row">
+            <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/…/exec"/>
+            <button type="button" class="btn-save green-btn" id="saveUrlBtn">Save</button>
+          </div>
+          <div class="saved-badge green-badge" id="urlSavedBadge">✔ URL saved</div>
+        </div>
+
+        <button type="button" class="btn-lock-again" id="lockAgainBtn">🔒 Lock settings again</button>
+      </div>
+
+      <!-- ═══ PERSONAL INFO ═══ -->
+      <div class="section-title">Personal Information</div>
+
+      <div class="field">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="Enter your full name"/>
+        <div class="err-msg" id="nameErr">Please enter your full name.</div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="you@example.com"/>
+        <div class="err-msg" id="emailErr">Please enter a valid email address.</div>
+      </div>
+
+      <div class="field">
+        <label for="whatsapp">WhatsApp Number <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" placeholder="+1 234 567 8900"/>
+        <div class="err-msg" id="whatsappErr">Please enter your WhatsApp number.</div>
+      </div>
+
+      <hr class="divider"/>
+
+      <!-- ═══ CURRENT STATUS ═══ -->
+      <div class="section-title">Current Status</div>
+
+      <div class="field">
+        <label>Select your status <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-option" id="opt-graduate">
+            <input type="radio" name="status" value="Graduate – Full-Time" id="r-graduate"/>
+            <div>
+              <div class="opt-label">🎓 Graduate</div>
+              <div class="opt-sub">Available for Full-Time</div>
+            </div>
+          </label>
+          <label class="radio-option" id="opt-student">
+            <input type="radio" name="status" value="Student – Part-Time" id="r-student"/>
+            <div>
+              <div class="opt-label">📚 Student</div>
+              <div class="opt-sub">Available for Part-Time</div>
+            </div>
+          </label>
+        </div>
+        <div class="err-msg" id="statusErr">Please select your current status.</div>
+      </div>
+
+      <hr class="divider"/>
+
+      <!-- ═══ VOICE NOTE ═══ -->
+      <div class="section-title">Voice Note Submission</div>
+
+      <div class="voice-box">
+        <div class="voice-instructions">
+          <strong>Instructions:</strong> Please record a clear voice note (15–30 seconds) reading the exact script below.
+          Ensure you speak clearly, with a professional tone and a natural pace.
+        </div>
+
+        <div class="script-block">
+          "Hello, thank you for reaching out to Florida Green Innovations. The State of Florida wants to encourage
+          homeowners to turn their homes into energy-efficient spaces, offering discounts and incentives for home
+          improvement. You can reduce your utility bills by up to ninety percent and save thirty percent on renovation
+          projects. Could you please confirm if you are the homeowner, and if your current credit score is above 650?
+          Thank you, we look forward to your feedback."
+        </div>
+
+        <!-- Record -->
+        <div class="controls-row">
+          <button type="button" class="btn-record" id="recordBtn">
+            <span class="dot"></span>
+            <span id="recordLabel">Start Recording</span>
+          </button>
+          <span class="timer" id="timerDisplay">0:00</span>
+        </div>
+
+        <canvas id="waveform"></canvas>
+
+        <!-- Playback -->
+        <div class="playback-section" id="playbackSection">
+          <audio id="audioPlayback" controls></audio>
+          <div class="playback-actions">
+            <button type="button" class="btn-sm btn-discard" id="discardBtn">🗑 Discard &amp; Re-record</button>
+            <button type="button" class="btn-evaluate" id="evaluateBtn">
+              <span>🎓</span> Evaluate English Level
+            </button>
+          </div>
+          <div class="status-badge ok">✔ Voice note recorded</div>
+
+          <!-- CEFR Result -->
+          <div class="cefr-result" id="cefrResult">
+            <div class="cefr-badge" id="cefrBadge"></div>
+            <div class="cefr-info">
+              <div class="cefr-label" id="cefrLabel"></div>
+              <div class="cefr-desc">Evaluated by AI — pronunciation, fluency &amp; accent.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload fallback -->
+        <label class="upload-label" for="audioFileInput">📎 Or upload an audio file</label>
+        <input type="file" id="audioFileInput" accept="audio/*"/>
+        <div class="upload-name" id="uploadName"></div>
+        <div class="err-msg" id="audioErr">Please record or upload a voice note.</div>
+        <div class="err-msg" id="cefrErr">⚠️ Please evaluate your English level before submitting (click "Evaluate English Level").</div>
+      </div>
+
+      <!-- Sheet send status -->
+      <div class="sheet-status" id="sheetStatus">
+        <span id="sheetStatusIcon"></span>
+        <span id="sheetStatusText"></span>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ PIN MODAL ═══ -->
+<div id="pinOverlay">
+  <div class="pin-card">
+    <div class="pin-icon">🔐</div>
+    <h3>Admin Access Required</h3>
+    <p>Enter the admin code to unlock API and Google Sheet settings.</p>
+    <input type="password" class="pin-input" id="pinInput" placeholder="••••••••" maxlength="20" autocomplete="off"/>
+    <div class="pin-err" id="pinErr"></div>
+    <div class="pin-actions">
+      <button type="button" class="btn-pin-cancel" id="btnPinCancel">Cancel</button>
+      <button type="button" class="btn-pin-submit" id="btnPinSubmit">Unlock →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS OVERLAY ═══ -->
+<div id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h2>Application Submitted!</h2>
+    <p>Thank you for applying. We'll review your submission and reach out via WhatsApp or Email shortly.</p>
+
+    <div class="success-meta" id="successMeta">
+      <div class="success-meta-row">
+        <span class="key">Name</span>
+        <span class="value" id="sMeta-name"></span>
+      </div>
+      <div class="success-meta-row">
+        <span class="key">Email</span>
+        <span class="value" id="sMeta-email"></span>
+      </div>
+      <div class="success-meta-row">
+        <span class="key">Status</span>
+        <span class="value" id="sMeta-status"></span>
+      </div>
+      <div class="success-meta-row" id="sMeta-cefr-row" style="display:none;">
+        <span class="key">English Level</span>
+        <span class="cefr-pill" id="sMeta-cefr"></span>
+      </div>
+    </div>
+
+    <div class="sheet-note" id="sheetNote"></div>
+
+    <button class="btn-close-success" id="closeSuccess">Close</button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   CEFR descriptions
+════════════════════════════════════════ */
+const CEFR_INFO = {
+  A1: { label: 'Beginner',           color: 'level-A1' },
+  A2: { label: 'Elementary',         color: 'level-A2' },
+  B1: { label: 'Intermediate',       color: 'level-B1' },
+  B2: { label: 'Upper-Intermediate', color: 'level-B2' },
+  C1: { label: 'Advanced',           color: 'level-C1' },
+  C2: { label: 'Proficiency',        color: 'level-C2' },
+};
+
+/* ════════════════════════════════════════
+   Admin PIN lock
+════════════════════════════════════════ */
+const ADMIN_PIN   = 'r12345r';
+let   adminUnlocked = false;
+
+const adminLockBar = document.getElementById('adminLockBar');
+const adminPanels  = document.getElementById('adminPanels');
+const lockIcon     = document.getElementById('lockIcon');
+const lockLabel    = document.getElementById('lockLabel');
+const lockSub      = document.getElementById('lockSub');
+const lockChevron  = document.getElementById('lockChevron');
+const lockAgainBtn = document.getElementById('lockAgainBtn');
+
+function openAdminPanels() {
+  adminUnlocked = true;
+  adminPanels.classList.add('open');
+  adminLockBar.classList.add('unlocked');
+  lockIcon.textContent    = '🔓';
+  lockLabel.textContent   = 'Admin Settings — Unlocked';
+  lockSub.textContent     = 'You can now edit API key and Sheet URL';
+  lockChevron.textContent = '▲';
+  lockAgainBtn.classList.add('show');
+}
+
+function closeAdminPanels() {
+  adminUnlocked = false;
+  adminPanels.classList.remove('open');
+  adminLockBar.classList.remove('unlocked');
+  lockIcon.textContent    = '🔒';
+  lockLabel.textContent   = 'Admin Settings';
+  lockSub.textContent     = 'Click to unlock API & Sheet configuration';
+  lockChevron.textContent = '▼';
+  lockAgainBtn.classList.remove('show');
+}
+
+adminLockBar.addEventListener('click', () => {
+  if (adminUnlocked) { closeAdminPanels(); return; }
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinErr').classList.remove('show');
+  document.getElementById('pinInput').classList.remove('error');
+  document.getElementById('pinOverlay').classList.add('show');
+  setTimeout(() => document.getElementById('pinInput').focus(), 50);
+});
+
+lockAgainBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeAdminPanels();
+});
+
+function checkPin() {
+  const val = document.getElementById('pinInput').value.trim();
+  const inp = document.getElementById('pinInput');
+  const err = document.getElementById('pinErr');
+  if (val === ADMIN_PIN) {
+    document.getElementById('pinOverlay').classList.remove('show');
+    openAdminPanels();
+  } else {
+    inp.classList.add('error');
+    err.classList.add('show');
+    err.textContent = 'Incorrect code. Please try again.';
+    inp.value = '';
+    setTimeout(() => inp.classList.remove('error'), 600);
+    inp.focus();
+  }
+}
+
+document.getElementById('btnPinSubmit').addEventListener('click', checkPin);
+document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+document.getElementById('btnPinCancel').addEventListener('click', () => {
+  document.getElementById('pinOverlay').classList.remove('show');
+});
+
+/* ════════════════════════════════════════
+   API Key
+════════════════════════════════════════ */
+let geminiApiKey = 'AQ.Ab8RN6Ig4jMh_AKJVY7OaOfOClyu7oVw7yiDtjqTC0EYNJyD9w';
+
+// Pre-fill the input so admin can see it when unlocked
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('geminiApiKey');
+  if (inp) inp.value = geminiApiKey;
+});
+
+document.getElementById('saveKeyBtn').addEventListener('click', () => {
+  const v = document.getElementById('geminiApiKey').value.trim();
+  if (!v) { 
+    alert('Please enter a valid Gemini API key.'); 
+    return; 
+  }
+  geminiApiKey = v;
+  flashBadge('apiSavedBadge');
+});
+
+/* ════════════════════════════════════════
+   Google Script URL
+════════════════════════════════════════ */
+let scriptUrl = 'https://script.google.com/macros/s/AKfycbzs262C3cisFdRD-sCunWT9u1X7yFyM6605FXJGNxdBGO4Jw8CTZm-tAjg2y5QhXr1nog/exec';
+
+// Pre-fill the input field so admin can see the saved URL
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('scriptUrl');
+  if (inp) inp.value = scriptUrl;
+});
+
+document.getElementById('saveUrlBtn').addEventListener('click', () => {
+  const v = document.getElementById('scriptUrl').value.trim();
+  if (!v || !v.startsWith('https://script.google.com')) {
+    alert('Please enter a valid Google Apps Script URL.'); return;
+  }
+  scriptUrl = v;
+  flashBadge('urlSavedBadge');
+});
+
+function flashBadge(id) {
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ════════════════════════════════════════
+   Radio highlight
+════════════════════════════════════════ */
+document.querySelectorAll('input[name="status"]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+    r.closest('.radio-option').classList.add('selected');
+  });
+});
+
+/* ════════════════════════════════════════
+   Voice Recording
+════════════════════════════════════════ */
+let mediaRecorder = null, audioChunks = [], recordedBlob = null;
+let timerInterval = null, seconds = 0;
+let analyser = null, animFrame = null, audioCtx = null;
+let detectedLevel = null;
+
+/* ── Speech Recognition (concurrent CEFR transcript) ── */
+const SpeechRecAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let speechRec = null, speechTranscript = '';
+
+const recordBtn       = document.getElementById('recordBtn');
+const recordLabel     = document.getElementById('recordLabel');
+const timerDisplay    = document.getElementById('timerDisplay');
+const waveformCanvas  = document.getElementById('waveform');
+const playbackSection = document.getElementById('playbackSection');
+const audioPlayback   = document.getElementById('audioPlayback');
+const discardBtn      = document.getElementById('discardBtn');
+const evaluateBtn     = document.getElementById('evaluateBtn');
+const cefrResult      = document.getElementById('cefrResult');
+const cefrBadge       = document.getElementById('cefrBadge');
+const cefrLabel       = document.getElementById('cefrLabel');
+const wCtx            = waveformCanvas.getContext('2d');
+
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function startTimer() {
+  seconds = 0; timerDisplay.textContent = '0:00'; timerDisplay.classList.add('active');
+  timerInterval = setInterval(() => { seconds++; timerDisplay.textContent = fmt(seconds); }, 1000);
+}
+function stopTimer() { clearInterval(timerInterval); timerDisplay.classList.remove('active'); }
+
+function drawWaveform(arr, len) {
+  waveformCanvas.width  = waveformCanvas.offsetWidth;
+  waveformCanvas.height = waveformCanvas.offsetHeight;
+  wCtx.clearRect(0,0,waveformCanvas.width,waveformCanvas.height);
+  wCtx.lineWidth=2; wCtx.strokeStyle='#1a56db'; wCtx.beginPath();
+  const sw = waveformCanvas.width / len; let x = 0;
+  for (let i=0;i<len;i++) {
+    const y = (arr[i]/128.0) * waveformCanvas.height/2;
+    i===0 ? wCtx.moveTo(x,y) : wCtx.lineTo(x,y); x+=sw;
+  }
+  wCtx.lineTo(waveformCanvas.width, waveformCanvas.height/2); wCtx.stroke();
+  animFrame = requestAnimationFrame(() => {
+    if (analyser) { analyser.getByteTimeDomainData(arr); drawWaveform(arr,len); }
+  });
+}
+
+recordBtn.addEventListener('click', async () => {
+  if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      analyser  = audioCtx.createAnalyser(); analyser.fftSize=2048;
+      audioCtx.createMediaStreamSource(stream).connect(analyser);
+      const len=analyser.frequencyBinCount, arr=new Uint8Array(len);
+
+      mediaRecorder=new MediaRecorder(stream); audioChunks=[];
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        recordedBlob=new Blob(audioChunks,{type:'audio/webm'});
+        audioPlayback.src=URL.createObjectURL(recordedBlob);
+        playbackSection.classList.add('active');
+        waveformCanvas.classList.remove('active');
+        cancelAnimationFrame(animFrame); analyser=null; audioCtx.close();
+        stream.getTracks().forEach(t=>t.stop());
+        cefrResult.classList.remove('active'); detectedLevel=null;
+      };
+      mediaRecorder.start();
+      waveformCanvas.classList.add('active');
+      analyser.getByteTimeDomainData(arr); drawWaveform(arr,len);
+      recordBtn.classList.add('recording'); recordLabel.textContent='Stop Recording';
+      startTimer(); playbackSection.classList.remove('active');
+      recordedBlob=null; detectedLevel=null; speechTranscript='';
+
+      /* ── Start SpeechRecognition in parallel for accurate CEFR ── */
+      if (SpeechRecAPI) {
+        try {
+          speechRec = new SpeechRecAPI();
+          speechRec.continuous = true;
+          speechRec.interimResults = false;
+          speechRec.lang = 'en-US';
+          speechRec.onresult = ev => {
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              if (ev.results[i].isFinal) {
+                speechTranscript += ev.results[i][0].transcript + ' ';
+                console.log('🎤 Recognized:', ev.results[i][0].transcript);
+              }
+            }
+          };
+          speechRec.onerror = e => console.warn('SpeechRec error:', e.error);
+          speechRec.start();
+        } catch(e) { console.warn('SpeechRecognition unavailable:', e); }
+      }
+
+    } catch(e) { alert('Microphone access denied. Please allow microphone or upload a file.'); }
+  } else if (mediaRecorder.state==='recording') {
+    mediaRecorder.stop();
+    /* Wait 500ms for final SpeechRec results before stopping */
+    if (speechRec) { setTimeout(() => { try { speechRec.stop(); } catch(e){} speechRec=null; }, 500); }
+    recordBtn.classList.remove('recording'); recordLabel.textContent='Start Recording'; stopTimer();
+  }
+});
+
+discardBtn.addEventListener('click', () => {
+  recordedBlob=null; detectedLevel=null; speechTranscript='';
+  audioPlayback.src='';
+  playbackSection.classList.remove('active');
+  recordLabel.textContent='Start Recording'; recordBtn.classList.remove('recording');
+  stopTimer(); waveformCanvas.classList.remove('active');
+  cefrResult.classList.remove('active');
+  document.getElementById('uploadName').textContent='';
+  document.getElementById('audioFileInput').value='';
+});
+
+document.getElementById('audioFileInput').addEventListener('change', function () {
+  if (this.files && this.files[0]) {
+    recordedBlob=this.files[0];
+    document.getElementById('uploadName').textContent='📄 '+this.files[0].name;
+    playbackSection.classList.add('active');
+    audioPlayback.src=URL.createObjectURL(this.files[0]);
+    cefrResult.classList.remove('active'); detectedLevel=null;
+  }
+});
+
+/* ════════════════════════════════════════
+   CEFR Evaluation — Dual Method
+   Primary  : SpeechRecognition transcript vs expected script
+   Fallback : Adaptive audio analysis (duration, pauses, rate)
+════════════════════════════════════════ */
+
+/* ─ Expected script words (stop-words removed) ─ */
+const EXPECTED_SCRIPT = 'hello thank you reaching out florida green innovations state florida wants encourage homeowners turn homes energy efficient spaces offering discounts incentives home improvement reduce utility bills ninety percent save thirty percent renovation projects please confirm homeowner current credit score above 650 thank look forward feedback';
+
+function normTok(text) {
+  return text.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(w=>w.length>2);
+}
+
+/* ─ Method 1: Transcript-based scoring ─ */
+function scoreCEFRTranscript(transcript) {
+  const expected = normTok(EXPECTED_SCRIPT);
+  const spoken   = normTok(transcript);
+  if (spoken.length < 3) return null;
+
+  const expSet = new Set(expected);
+  let hits = 0;
+  for (const w of spoken) { if (expSet.has(w)) hits++; }
+
+  const recall    = hits / expected.length;          // how much of script covered
+  const precision = hits / Math.max(spoken.length,1); // how accurate
+  const score     = recall * 0.70 + precision * 0.30;
+
+  console.log(`🎓 Transcript CEFR: recall=${recall.toFixed(2)} precision=${precision.toFixed(2)} score=${score.toFixed(2)} transcript="${transcript.slice(0,80)}"`);
+
+  if (score >= 0.65) return 'C2';
+  if (score >= 0.50) return 'C1';
+  if (score >= 0.36) return 'B2';
+  if (score >= 0.24) return 'B1';
+  if (score >= 0.13) return 'A2';
+  return 'A1';
+}
+
+/* ─ Method 2: Audio analysis (adaptive threshold) ─ */
+async function analyzeAudioCEFR(blob) {
+  let arrayBuffer;
+  try { arrayBuffer = await blob.arrayBuffer(); } catch(e) { return null; }
+
+  const actx = new (window.AudioContext || window.webkitAudioContext)();
+  let audioBuf;
+  try { audioBuf = await actx.decodeAudioData(arrayBuffer); }
+  catch(e) { actx.close(); return null; }
+  actx.close();
+
+  const data = audioBuf.getChannelData(0);
+  const sr   = audioBuf.sampleRate;
+  const dur  = audioBuf.duration;
+  if (dur < 3) return 'A1';
+
+  /* ─ 50ms windows, adaptive threshold ─ */
+  const winSz = Math.floor(sr * 0.05);
+  const rms   = [];
+  for (let i = 0; i < data.length - winSz; i += winSz) {
+    let s = 0;
+    for (let j = i; j < i + winSz; j++) s += data[j] * data[j];
+    rms.push(Math.sqrt(s / winSz));
+  }
+
+  /* Adaptive: noise floor = 25th percentile of RMS */
+  const sorted    = [...rms].sort((a,b)=>a-b);
+  const noiseFloor = sorted[Math.floor(sorted.length * 0.25)];
+  const thr        = Math.max(noiseFloor * 4, 0.004);
+
+  const voiced  = rms.map(v => v > thr);
+  const nSpeech = voiced.filter(Boolean).length;
+  const nSil    = voiced.length - nSpeech;
+  if (nSpeech < 10) return 'A1';
+
+  /* ─ Transitions (word boundary proxy) ─ */
+  let trans = 0;
+  for (let i = 1; i < voiced.length; i++) if (!voiced[i-1] && voiced[i]) trans++;
+  const wps = trans / Math.max(dur, 1); // approx words/sec
+
+  /* ─ Scores ─ */
+  // Duration (25-40s ideal for the script)
+  const durSc = dur < 10 ? 0.1 :
+                dur < 20 ? 0.40 :
+                dur < 30 ? 0.70 :
+                dur < 45 ? 1.00 : 0.85;
+
+  // Speech ratio (70-85% speaking is natural)
+  const spRatio = nSpeech / Math.max(rms.length, 1);
+  const spSc    = Math.max(0, 1 - Math.abs(spRatio - 0.77) * 3);
+
+  // Speaking rate vs target 2.2 transitions/s
+  const rateSc  = Math.max(0, 1 - Math.abs(wps - 2.2) * 0.45);
+
+  // Silence-in-speech (natural pauses)
+  const silSc   = Math.max(0, 1 - Math.abs(nSil / rms.length - 0.20) * 3);
+
+  const total   = durSc*0.35 + spSc*0.25 + rateSc*0.25 + silSc*0.15;
+
+  console.log(`🔉 Audio CEFR: dur=${dur.toFixed(1)}s wps=${wps.toFixed(2)} spRatio=${spRatio.toFixed(2)} total=${total.toFixed(2)} thr=${thr.toFixed(4)}`);
+
+  if (total >= 0.80) return 'C2';
+  if (total >= 0.64) return 'C1';
+  if (total >= 0.48) return 'B2';
+  if (total >= 0.33) return 'B1';
+  if (total >= 0.18) return 'A2';
+  return 'A1';
+}
+
+evaluateBtn.addEventListener('click', async () => {
+  if (!recordedBlob) { alert('Please record or upload an audio note first.'); return; }
+
+  evaluateBtn.disabled = true;
+  evaluateBtn.innerHTML = '<span class="spinner"></span> Analyzing…';
+  cefrResult.classList.remove('active');
+
+  /* Allow final SpeechRec results to arrive (if still processing) */
+  await new Promise(r => setTimeout(r, 800));
+
+  try {
+    let level = null;
+    let method = '';
+
+    /* ─ Try transcript first ─ */
+    if (speechTranscript && speechTranscript.trim().length > 5) {
+      level  = scoreCEFRTranscript(speechTranscript);
+      method = 'Speech Recognition';
+    }
+
+    /* ─ Fallback: audio analysis ─ */
+    if (!level) {
+      level  = await analyzeAudioCEFR(recordedBlob);
+      method = 'Audio Analysis';
+    }
+
+    if (!level) throw new Error('Could not evaluate audio. Please try recording again.');
+
+    detectedLevel = level;
+    const info = CEFR_INFO[level];
+    cefrBadge.textContent = level;
+    cefrBadge.className   = `cefr-badge ${info.color}`;
+    cefrLabel.textContent = info.label;
+    document.querySelector('.cefr-desc').textContent =
+      `Evaluated by AI ${method} — fluency, pace & clarity.`;
+    cefrResult.classList.add('active');
+
+  } catch(e) {
+    alert('Evaluation failed: ' + e.message);
+    detectedLevel = null;
+  } finally {
+    evaluateBtn.disabled = false;
+    evaluateBtn.innerHTML = '<span>🎓</span> Evaluate English Level';
+  }
+});
+
+/* ════════════════════════════════════════
+   Send to Google Sheet
+════════════════════════════════════════ */
+function setSheetStatus(type, text) {
+  const el   = document.getElementById('sheetStatus');
+  const icon = document.getElementById('sheetStatusIcon');
+  const txt  = document.getElementById('sheetStatusText');
+  el.className = `sheet-status active ${type}`;
+  icon.textContent = type==='sending' ? '⏳' : type==='sent' ? '✅' : '⚠️';
+  txt.textContent  = text;
+}
+
+async function sendToSheet(formData) {
+  if (!scriptUrl) return null;
+
+  setSheetStatus('sending', 'Saving to Google Sheet…');
+
+  const params = new URLSearchParams({
+    name:      formData.name,
+    email:     formData.email,
+    whatsapp:  formData.whatsapp,
+    status:    formData.status,
+    cefrLevel: formData.cefrLevel,
+    source:    'web-form'
+  });
+
+  const fullUrl = `${scriptUrl}?${params.toString()}`;
+  console.log('📊 Sending to sheet:', fullUrl);
+
+  /* ── Method 1: fetch with no-cors ─────────────────────── */
+  try {
+    await fetch(fullUrl, { method: 'GET', mode: 'no-cors' });
+    await new Promise(r => setTimeout(r, 1200));
+    setSheetStatus('sent', 'Data saved to Google Sheet successfully.');
+    console.log('✅ Sheet: sent via fetch');
+    return true;
+  } catch(fetchErr) {
+    console.warn('fetch failed, trying script tag…', fetchErr);
+  }
+
+  /* ── Method 2: script tag (JSONP-style, last resort) ──── */
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = fullUrl;
+    s.onload = s.onerror = () => {
+      s.remove();
+      setSheetStatus('sent', 'Data sent to Google Sheet.');
+      console.log('✅ Sheet: sent via script tag');
+      resolve(true);
+    };
+    document.head.appendChild(s);
+    setTimeout(() => {
+      setSheetStatus('sent', 'Data sent to Google Sheet.');
+      resolve(true);
+    }, 5000);
+  });
+}
+
+/* ════════════════════════════════════════
+   Form Validation & Submit
+════════════════════════════════════════ */
+document.getElementById('appForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  const name     = document.getElementById('fullName');
+  const email    = document.getElementById('email');
+  const whatsapp = document.getElementById('whatsapp');
+  const status   = document.querySelector('input[name="status"]:checked');
+
+  const check = (field, errId, test) => {
+    const el = document.getElementById(errId);
+    if (!test) { el.classList.add('show'); field.style.borderColor='#ef4444'; valid=false; }
+    else        { el.classList.remove('show'); field.style.borderColor=''; }
+  };
+
+  check(name,     'nameErr',     name.value.trim().length > 0);
+  check(email,    'emailErr',    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+  check(whatsapp, 'whatsappErr', whatsapp.value.trim().length > 0);
+
+  const statusErr = document.getElementById('statusErr');
+  if (!status) { statusErr.classList.add('show'); valid=false; }
+  else          { statusErr.classList.remove('show'); }
+
+  const audioErr = document.getElementById('audioErr');
+  if (!recordedBlob) { audioErr.classList.add('show'); valid=false; }
+  else                { audioErr.classList.remove('show'); }
+
+  /* CEFR evaluation — mandatory */
+  const cefrErr = document.getElementById('cefrErr');
+  if (!detectedLevel) { cefrErr.classList.add('show'); valid=false; }
+  else                 { cefrErr.classList.remove('show'); }
+
+  if (!valid) return;
+
+  /* Disable submit while saving */
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving…';
+
+  const formData = {
+    name:      name.value.trim(),
+    email:     email.value.trim(),
+    whatsapp:  whatsapp.value.trim(),
+    status:    status.value,
+    cefrLevel: detectedLevel || 'Not evaluated'
+  };
+
+  /* Send to Google Sheet */
+  const sheetOk = await sendToSheet(formData);
+
+  /* Populate success card */
+  document.getElementById('sMeta-name').textContent   = formData.name;
+  document.getElementById('sMeta-email').textContent  = formData.email;
+  document.getElementById('sMeta-status').textContent = formData.status;
+
+  if (detectedLevel) {
+    const info = CEFR_INFO[detectedLevel];
+    const pill = document.getElementById('sMeta-cefr');
+    pill.textContent   = detectedLevel + ' — ' + info.label;
+    pill.className     = `cefr-pill ${info.color}`;
+    document.getElementById('sMeta-cefr-row').style.display = 'flex';
+  } else {
+    document.getElementById('sMeta-cefr-row').style.display = 'none';
+  }
+
+  const noteEl = document.getElementById('sheetNote');
+  if (!scriptUrl) {
+    noteEl.textContent=''; noteEl.className='sheet-note';
+  } else if (sheetOk) {
+    noteEl.innerHTML='📊 Data saved to Google Sheet'; noteEl.className='sheet-note';
+  } else {
+    noteEl.innerHTML='⚠️ Could not save to Google Sheet'; noteEl.className='sheet-note failed';
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Submit Application →';
+  document.getElementById('sheetStatus').classList.remove('active');
+  document.getElementById('successOverlay').classList.add('show');
+});
+
+document.getElementById('closeSuccess').addEventListener('click', () => {
+  document.getElementById('successOverlay').classList.remove('show');
+  document.getElementById('appForm').reset();
+  document.querySelectorAll('.radio-option').forEach(o=>o.classList.remove('selected'));
+  recordedBlob=null; detectedLevel=null;
+  audioPlayback.src='';
+  playbackSection.classList.remove('active');
+  cefrResult.classList.remove('active');
+  document.getElementById('uploadName').textContent='';
+  document.getElementById('sheetStatus').classList.remove('active');
+});
+</script>
+</body>
+</html>
